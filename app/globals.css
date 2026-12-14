@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --paper: #f4f6fa;
+  --ink: #151a2d;
+  --soft: #515a73;
+  --rule: #cbd2e0;
+  --mark: #ffe04a;
+  --mark-ink: #151a2d;
+  --link: #2540b8;
+  --ok: #17693f;
+  --warn: #7d4e00;
+  --stop: #b3223d;
+  --stop-tint: #ffd5da;
+  --band: #151a2d;
+  --band-ink: #f4f6fa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #181d2f;
+    --ink: #eaedf6;
+    --soft: #aab2c9;
+    --rule: #3a4360;
+    --mark: #5d4f0c;
+    --mark-ink: #fff0a3;
+    --link: #a9b9ff;
+    --ok: #7fd6a4;
+    --warn: #f0c063;
+    --stop: #ff9aa9;
+    --stop-tint: #5a2131;
+    --band: #0d111d;
+    --band-ink: #eaedf6;
+  }
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-rule: var(--rule);
+  --color-mark: var(--mark);
+  --color-mark-ink: var(--mark-ink);
+  --color-link: var(--link);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-stop: var(--stop);
+  --color-stop-tint: var(--stop-tint);
+  --color-band: var(--band);
+  --color-band-ink: var(--band-ink);
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  section[id] {
+    scroll-margin-top: 1.5rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--mark);
+    color: var(--mark-ink);
+  }
+
+  mark {
+    background: var(--mark);
+    color: var(--mark-ink);
+    padding: 0.08em 0.22em;
+    margin-inline: -0.1em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}
+
+@media print {
+  nav {
+    display: none;
+  }
+}
