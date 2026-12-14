@@ -1,4 +1,7 @@
 import {
+  siApachearrow,
+  siApacheparquet,
+  siApachespark,
   siDocker,
   siFastapi,
   siGit,
@@ -8,6 +11,8 @@ import {
   siLangchain,
   siLanggraph,
   siModelcontextprotocol,
+  siOnnx,
+  siPandas,
   siPydantic,
   siPytest,
   siPython,
@@ -41,6 +46,11 @@ const icons: Record<string, SimpleIcon | "openai" | "aws"> = {
   MCP: siModelcontextprotocol,
   "AWS (Glue, S3, Redshift)": "aws",
   "scikit-learn": siScikitlearn,
+  PySpark: siApachespark,
+  "Apache Arrow": siApachearrow,
+  Parquet: siApacheparquet,
+  "FastEmbed (ONNX)": siOnnx,
+  Pandas: siPandas,
 };
 
 /** Very dark brand colors would vanish on the dark page, so draw them light. */

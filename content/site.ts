@@ -274,6 +274,24 @@ export const site: Site = {
       ],
     },
     {
+      name: "PySpark RAG ingestion pipeline",
+      summary:
+        "A PySpark pipeline that turns raw text files into clean, deduplicated chunks and vector embeddings, ready for a vector database or RAG agent.",
+      points: [
+        "It runs in three stages: raw documents (Bronze), cleaned overlapping chunks (Silver) and embeddings (Gold), each saved as **Parquet**.",
+        "Cleaning, filtering and deduplication by **SHA-256 content hash** run in native Spark SQL, not row-by-row Python UDFs. Each chunk gets a repeatable ID, so re-runs do not create duplicates in a vector database.",
+        "Embeddings are batched with mapInPandas over Apache Arrow. The FastEmbed ONNX model (bge-small, **384 dimensions**) loads once per partition, not once per row.",
+        "Every vector is stored with its model name and size, so embeddings from different models are never mixed at retrieval.",
+      ],
+      stack: ["Python", "PySpark", "Apache Arrow", "FastEmbed (ONNX)", "Parquet", "Pandas"],
+      links: [
+        {
+          label: "Code on GitHub",
+          href: "https://github.com/nitishub/pyspark-rag-ingestion",
+        },
+      ],
+    },
+    {
       name: "GPT from scratch",
       summary:
         "A decoder-only GPT-style language model, written in PyTorch and trained on Tiny Shakespeare.",

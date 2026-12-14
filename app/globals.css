@@ -131,13 +131,28 @@
   animation: climb 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
+/* Data moving along the pipeline rail. */
+@keyframes flow {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(400%);
+  }
+}
+
+.flow {
+  animation: flow 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .caret,
-  .climb {
+  .climb,
+  .flow {
     animation: none;
   }
 }

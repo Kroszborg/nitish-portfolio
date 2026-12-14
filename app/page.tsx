@@ -9,6 +9,7 @@ import { site, type Highlight, type Job, type Project } from "@/content/site";
 import { SpotlightCard } from "./_components/chrome";
 import { ExpandCard } from "./_components/expand-card";
 import { GptVisual } from "./_components/gpt-visual";
+import { PipelineVisual } from "./_components/pipeline-visual";
 import { GuardrailDemo } from "./_components/guardrail-demo";
 import { CountUp, Magnetic, MotionRoot, Reveal } from "./_components/motion";
 import { Nav } from "./_components/nav";
@@ -153,11 +154,21 @@ function JobBody({ job }: { job: Job }) {
   );
 }
 
-function ProjectCard({ project, visual }: { project: Project; visual: React.ReactNode }) {
+function ProjectCard({
+  project,
+  visual,
+  wide = false,
+}: {
+  project: Project;
+  visual: React.ReactNode;
+  wide?: boolean;
+}) {
   return (
     <SpotlightCard className="h-full">
-      <article className="flex h-full flex-col">
-        <div className="border-b border-rule">{visual}</div>
+      <article
+        className={`flex h-full flex-col ${wide ? "lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]" : ""}`}
+      >
+        <div className={`border-b border-rule ${wide ? "lg:border-r lg:border-b-0" : ""}`}>{visual}</div>
         <div className="flex flex-1 flex-col p-5">
           <h3 className="text-lg font-bold">{project.name}</h3>
           <p className="mt-1.5 text-[0.95rem] leading-snug text-soft">{project.summary}</p>
@@ -203,14 +214,17 @@ export default function Home() {
       .map((w) => w[0])
       .join("")
       .slice(0, 2);
-  const visuals = [
-    <div key="g">
-      <GuardrailDemo {...site.example} />
-    </div>,
-    <div key="t" className="h-full min-h-56">
-      <GptVisual />
-    </div>,
-  ];
+  const visuals: Record<string, React.ReactNode> = {
+    "LLM Guardrails": <GuardrailDemo {...site.example} />,
+    "PySpark RAG ingestion pipeline": <PipelineVisual />,
+    "GPT from scratch": (
+      <div className="h-full min-h-56">
+        <GptVisual />
+      </div>
+    ),
+  };
+  // The pipeline gets a full-width row; the other two sit side by side.
+  const wide = "PySpark RAG ingestion pipeline";
 
   return (
     <MotionRoot>
@@ -261,8 +275,12 @@ export default function Home() {
               </h2>
               <div className="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
                 {site.projects.map((project, i) => (
-                  <Reveal key={project.name} delay={i * 0.08} className="h-full">
-                    <ProjectCard project={project} visual={visuals[i]} />
+                  <Reveal
+                    key={project.name}
+                    delay={i * 0.08}
+                    className={`h-full ${project.name === wide ? "xl:col-span-2" : ""}`}
+                  >
+                    <ProjectCard project={project} visual={visuals[project.name]} wide={project.name === wide} />
                   </Reveal>
                 ))}
               </div>
