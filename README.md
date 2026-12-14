@@ -18,7 +18,7 @@ All text and links are in [`content/site.ts`](content/site.ts). Edit that file o
 - Put `**double asterisks**` around a result to highlight it. Once per item is enough.
 - Keep every fact the same as in the resume.
 
-Light and dark themes follow the visitor's system setting.
+The site is dark only, with a slow animated background drawn in WebGL. It pauses when the tab is hidden and stays still for visitors who ask for reduced motion.
 
 ## Replace the resume
 

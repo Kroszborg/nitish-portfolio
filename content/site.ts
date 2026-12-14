@@ -61,6 +61,13 @@ export type Site = {
   description: string;
   name: string;
   initials: string;
+  /** Short job title under the name. */
+  headline: string;
+  /**
+   * The sidebar bio. **text** is bold, [Name] is a tech chip with its logo
+   * (the name must match a skill below).
+   */
+  bio: string;
   intro: string;
   now: string;
   /** Shown above the email address at the bottom of the page. */
@@ -89,6 +96,8 @@ export const site: Site = {
 
   name: "Nitish Kumar",
   initials: "NK",
+  headline: "AI Engineer",
+  bio: "I build **RAG apps**, **text-to-query agents** and **LLM guardrails** with [Python], [LangChain], [OpenAI API], [PyTorch] and [FastAPI]. AI & Applications Engineer at **Publix** since 2024.",
   intro:
     "I’m an AI engineer. I build RAG apps, agents that query databases, and guardrails for LLMs.",
   now: "AI & Applications Engineer at Publix Super Markets in Lakeland, Florida, since January 2024.",

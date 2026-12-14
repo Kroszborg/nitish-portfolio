@@ -1,60 +1,45 @@
 @import "tailwindcss";
 
-/* One palette, two modes. Accent: emerald. ok / warn / stop are status colors
-   for the guardrail demo only. */
+/* Dark only, like the reference site. Neutral greys, one emerald accent for
+   results. ok / warn / stop are status colors for the guardrail demo. */
 :root {
-  color-scheme: light dark;
-  --paper: #f5f6f4;
-  --raised: #ffffff;
-  --ink: #12151a;
-  --soft: #555c66;
-  --rule: #d9ddd8;
-  --accent: #0d7a55;
-  --accent-ink: #ffffff;
-  --accent-tint: #d7f3e6;
-  --glow: 13 122 85;
-  --ok: #0d7a55;
-  --warn: #8a5a00;
-  --stop: #b3223d;
-  --stop-tint: #ffd9de;
-  --grid: rgb(18 21 26 / 0.06);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0b0d10;
-    --raised: #13161b;
-    --ink: #eceff2;
-    --soft: #9aa3ad;
-    --rule: #252a31;
-    --accent: #3ddc97;
-    --accent-ink: #06140d;
-    --accent-tint: #0f2a1f;
-    --glow: 61 220 151;
-    --ok: #3ddc97;
-    --warn: #f2c25b;
-    --stop: #ff8597;
-    --stop-tint: #3d1520;
-    --grid: rgb(236 239 242 / 0.05);
-  }
+  color-scheme: dark;
+  --paper: #070808;
+  --card: rgb(14 15 16 / 0.72);
+  --raised: #141617;
+  --ink: #ededed;
+  --soft: #9a9fa5;
+  --faint: #6b7076;
+  --rule: rgb(255 255 255 / 0.09);
+  --rule-strong: rgb(255 255 255 / 0.18);
+  --accent: #3ddc97;
+  --accent-ink: #04120b;
+  --glow: 61 220 151;
+  --ok: #3ddc97;
+  --warn: #f2c25b;
+  --stop: #ff8597;
+  --stop-tint: #3d1520;
 }
 
 @theme inline {
   --color-*: initial;
   --color-paper: var(--paper);
+  --color-card: var(--card);
   --color-raised: var(--raised);
   --color-ink: var(--ink);
   --color-soft: var(--soft);
+  --color-faint: var(--faint);
   --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
-  --color-accent-tint: var(--accent-tint);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-stop: var(--stop);
   --color-stop-tint: var(--stop-tint);
-  --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-display: var(--font-clash), var(--font-hanken), sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", monospace;
 }
 
 @layer base {
@@ -80,7 +65,7 @@
   }
 
   section[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 6rem;
   }
 
   :focus-visible {
@@ -93,42 +78,24 @@
     color: var(--accent-ink);
   }
 
-  /* A highlighted result: accent text with an underline. */
+  /* A highlighted result inside a sentence. */
   mark {
-    background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% /
-      100% 2px;
-    color: var(--accent);
-    font-weight: 600;
-    padding-bottom: 1px;
+    background: none;
+    color: var(--ink);
+    font-weight: 700;
   }
 }
 
-/* Faint grid behind the hero, faded at the edges. */
-.hero-grid {
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(
-    ellipse 80% 70% at 50% 30%,
-    #000 40%,
-    transparent 100%
-  );
+/* Film grain over the shader, fixed so it never repaints on scroll. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  mix-blend-mode: overlay;
 }
 
-/* Skills marquee: two copies of the list slide left forever. */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  animation: marquee 45s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
+/* The small inset look of the tech chips. */
+.chip {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
 
 /* Blinking caret in the guardrail demo. */
@@ -142,20 +109,43 @@
   animation: caret 1s steps(1) infinite;
 }
 
+/* A highlight climbing the layers in the GPT diagram. */
+@keyframes climb {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(calc(-1 * var(--climb)));
+    opacity: 0;
+  }
+}
+
+.climb {
+  animation: climb 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .marquee-track,
-  .caret {
+  .caret,
+  .climb {
     animation: none;
   }
 }
 
 @media print {
   nav,
-  .marquee {
+  .grain,
+  canvas {
     display: none;
   }
 }

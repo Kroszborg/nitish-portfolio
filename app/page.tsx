@@ -6,170 +6,144 @@ import {
   LinkedinLogoIcon,
 } from "@phosphor-icons/react/ssr";
 import { site, type Highlight, type Job, type Project } from "@/content/site";
-import {
-  HeroBackdrop,
-  Nav,
-  SpotlightCard,
-  TimelineLine,
-} from "./_components/chrome";
+import { SpotlightCard } from "./_components/chrome";
+import { ExpandCard } from "./_components/expand-card";
+import { GptVisual } from "./_components/gpt-visual";
 import { GuardrailDemo } from "./_components/guardrail-demo";
-import {
-  CountUp,
-  Magnetic,
-  MotionRoot,
-  Reveal,
-  RiseText,
-} from "./_components/motion";
+import { CountUp, Magnetic, MotionRoot, Reveal } from "./_components/motion";
+import { Nav } from "./_components/nav";
+import { Scramble } from "./_components/scramble";
+import { ShaderBackground } from "./_components/shader-bg";
+import { Tech } from "./_components/tech";
 
-const wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8";
-const heading = "text-4xl font-semibold tracking-tighter sm:text-5xl";
+const card = "rounded-xl border border-rule bg-card backdrop-blur-sm";
+const sectionTitle = "font-display text-2xl font-semibold tracking-tight";
 
-/** Turns **text** into a highlight. */
-function Marked({ text }: { text: string }) {
-  return text
-    .split("**")
-    .map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part));
+/** Turns **text** into bold and [Name] into a tech chip. */
+function Rich({ text }: { text: string }) {
+  // A chip keeps the punctuation after it, so a comma never starts a line.
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\][,.]?)/).map((part, i) => {
+    if (part.startsWith("**")) return <mark key={i}>{part.slice(2, -2)}</mark>;
+    if (part.startsWith("[")) {
+      const end = part.lastIndexOf("]");
+      return (
+        <span key={i} className="whitespace-nowrap">
+          <Tech name={part.slice(1, end)} />
+          {part.slice(end + 1)}
+        </span>
+      );
+    }
+    return part;
+  });
 }
 
-function Chips({
-  items,
-  label = "Built with",
-}: {
-  items: string[];
-  label?: string;
-}) {
+function Stack({ items }: { items: string[] }) {
   return (
-    <ul aria-label={label} className="mt-3 flex flex-wrap gap-1.5">
+    <ul aria-label="Built with" className="mt-3 flex flex-wrap gap-1.5">
       {items.map((item) => (
-        <li
-          key={item}
-          className="rounded-md border border-rule px-2 py-0.5 font-mono text-xs text-soft transition-colors hover:border-accent hover:text-ink"
-        >
-          {item}
+        <li key={item}>
+          <Tech name={item} size="xs" />
         </li>
       ))}
     </ul>
   );
 }
 
-function Hero() {
-  const links = [
+function Sidebar() {
+  const socials = [
     { label: "LinkedIn", href: site.linkedin, Icon: LinkedinLogoIcon },
     { label: "GitHub", href: site.github, Icon: GithubLogoIcon },
+    { label: "Email", href: `mailto:${site.email}`, Icon: EnvelopeSimpleIcon },
   ];
   return (
-    <section
-      id="top"
-      aria-labelledby="name"
-      className="relative isolate pt-28 pb-4 sm:pt-32 lg:pb-8"
-    >
-      <HeroBackdrop />
-      <div
-        className={`${wrap} grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16`}
-      >
-        <div>
-          <Reveal>
-            <p className="font-mono text-sm text-accent">
-              {site.jobs[0].role} at {site.jobs[0].company}
-            </p>
-          </Reveal>
-          <h1
-            id="name"
-            className="mt-4 text-[clamp(3rem,10vw,6.5rem)] leading-[0.95] font-semibold tracking-tighter"
-          >
-            <RiseText text={site.name} />
-          </h1>
-          <Reveal delay={0.5}>
-            <p className="mt-6 max-w-[34ch] text-xl leading-snug text-soft sm:text-2xl">
-              {site.intro}
-            </p>
-          </Reveal>
-          <Reveal delay={0.65}>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Magnetic
-                href={site.resume}
-                className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-accent-ink shadow-[0_10px_30px_-10px_rgb(var(--glow)/0.7)]"
-              >
-                <FilePdfIcon size={20} weight="bold" aria-hidden />
-                Resume
-              </Magnetic>
-              <Magnetic
-                href={`mailto:${site.email}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-rule bg-raised px-5 py-3 font-semibold transition-colors hover:border-accent"
-              >
-                <EnvelopeSimpleIcon size={20} weight="bold" aria-hidden />
-                Email me
-              </Magnetic>
-              {links.map(({ label, href, Icon }) => (
-                <a
-                  key={href}
-                  href={href}
-                  aria-label={label}
-                  className="grid size-12 place-items-center rounded-xl border border-rule text-soft transition-colors hover:border-accent hover:text-ink"
-                >
-                  <Icon size={22} aria-hidden />
-                </a>
-              ))}
-            </div>
-          </Reveal>
-        </div>
+    <div className="flex flex-col gap-6">
+      <Reveal>
+        <span
+          aria-hidden
+          className="grid size-20 place-items-center rounded-full bg-[radial-gradient(circle_at_30%_25%,rgb(var(--glow)/0.55),rgb(var(--glow)/0.08)_60%,transparent_75%)] ring-2 ring-rule-strong"
+        >
+          <span className="font-display text-2xl font-semibold">{site.initials}</span>
+        </span>
+      </Reveal>
 
-        <Reveal delay={0.4}>
-          <GuardrailDemo {...site.example} />
-        </Reveal>
+      <div>
+        <h1 id="name" className="font-display text-[2.8rem] leading-[1.02] font-semibold tracking-[-0.03em]">
+          <Scramble text={site.name} delay={150} />
+        </h1>
+        <p className="mt-1 text-lg font-medium tracking-tight text-soft">
+          <Scramble text={site.headline} delay={600} />
+        </p>
       </div>
-    </section>
+
+      <Reveal delay={0.2}>
+        <p className="text-[0.95rem] leading-[2] text-soft">
+          <Rich text={site.bio} />
+        </p>
+      </Reveal>
+
+      <Reveal delay={0.3}>
+        <div className="flex flex-wrap gap-2.5">
+          <Magnetic
+            href={site.resume}
+            className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-paper"
+          >
+            <FilePdfIcon size={18} weight="bold" aria-hidden />
+            Resume
+          </Magnetic>
+          <Magnetic
+            href={`mailto:${site.email}`}
+            className="inline-flex items-center gap-2 rounded-lg border border-rule-strong bg-white/[0.06] px-4 py-2 text-sm font-semibold transition-colors hover:bg-white/[0.12]"
+          >
+            <EnvelopeSimpleIcon size={18} weight="bold" aria-hidden />
+            Email me
+          </Magnetic>
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.4}>
+        <ul className="flex items-center gap-4">
+          {socials.map(({ label, href, Icon }) => (
+            <li key={label}>
+              <a
+                href={href}
+                aria-label={label}
+                className="block text-soft transition-colors hover:text-ink"
+              >
+                <Icon size={28} aria-hidden />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </div>
   );
 }
 
 function Highlights({ items }: { items: Highlight[] }) {
-  // Four tiles: one large, two small, one wide.
-  const shape = [
-    "sm:col-span-2 lg:row-span-2 bg-accent-tint",
-    "bg-raised",
-    "bg-raised",
-    "sm:col-span-2 bg-raised",
-  ];
   return (
-    <section aria-label="Results" className={wrap}>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+    <section aria-labelledby="results-title">
+      <h2 id="results-title" className={sectionTitle}>
+        Results
+      </h2>
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
         {items.map((item, i) => (
           <Reveal
             as="li"
             key={item.label}
-            delay={i * 0.08}
-            className={`relative isolate flex flex-col justify-between overflow-hidden rounded-2xl border border-rule p-6 ${shape[i]}`}
+            delay={i * 0.06}
+            className={`${card} relative overflow-hidden p-5`}
           >
             {i === 0 && (
               <div
                 aria-hidden
-                className="absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-[radial-gradient(circle,rgb(var(--glow)/0.35),transparent_70%)]"
+                className="absolute -top-16 -right-16 size-48 rounded-full bg-[radial-gradient(circle,rgb(var(--glow)/0.22),transparent_70%)]"
               />
             )}
-            {i === 3 && (
-              <div aria-hidden className="hero-grid absolute inset-0 -z-10" />
-            )}
-            <p
-              className={`font-semibold tracking-tighter text-accent ${
-                i === 0 ? "text-7xl sm:text-8xl" : "text-5xl"
-              }`}
-            >
-              <CountUp
-                value={item.value}
-                prefix={item.prefix}
-                suffix={item.suffix}
-              />
+            <p className="font-display text-4xl font-semibold tracking-tight text-accent">
+              <CountUp value={item.value} prefix={item.prefix} suffix={item.suffix} />
             </p>
-            <div className="mt-6">
-              <p
-                className={
-                  i === 0 ? "max-w-[24ch] text-xl leading-snug" : "leading-snug"
-                }
-              >
-                {item.label}
-              </p>
-              <p className="mt-2 font-mono text-xs text-soft">{item.where}</p>
-            </div>
+            <p className="mt-2 text-[0.95rem] leading-snug">{item.label}</p>
+            <p className="mt-2 text-xs text-faint">{item.where}</p>
           </Reveal>
         ))}
       </ul>
@@ -177,272 +151,200 @@ function Highlights({ items }: { items: Highlight[] }) {
   );
 }
 
-function JobEntry({ job }: { job: Job }) {
+function JobBody({ job }: { job: Job }) {
+  const stack = [...new Set(job.items.flatMap((i) => i.stack ?? []))];
   return (
-    <li className="relative grid gap-x-12 gap-y-3 pb-14 pl-8 last:pb-0 md:grid-cols-[14rem_minmax(0,1fr)] md:pl-0">
-      {/* the dot on the timeline */}
-      <span
-        aria-hidden
-        className="absolute top-1.5 left-0 size-[15px] rounded-full border-2 border-accent bg-paper md:left-[calc(15.5rem-7px)]"
-      />
-      <Reveal>
-        <p className="font-mono text-sm text-soft">{job.dates}</p>
-      </Reveal>
-      <div className="md:pl-12">
-        <Reveal>
-          <h3 className="text-2xl leading-tight font-semibold tracking-tight">
-            {job.role}
-          </h3>
-          <p className="mt-1 text-soft">
-            {job.company}, {job.place}
-          </p>
-        </Reveal>
-        <ul className="mt-5 grid gap-2">
-          {job.items.map((item, i) => (
-            <Reveal
-              as="li"
-              key={item.text}
-              delay={Math.min(i, 3) * 0.05}
-              className="-mx-4 rounded-xl border border-transparent p-4 transition-colors hover:border-rule hover:bg-raised"
-            >
-              {item.title && <h4 className="font-semibold">{item.title}</h4>}
-              <p className={item.title ? "mt-1 text-soft" : "text-soft"}>
-                <Marked text={item.text} />
-              </p>
-              {item.stack && <Chips items={item.stack} />}
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-    </li>
+    <>
+      {stack.length > 0 && (
+        <>
+          <p className="text-sm font-semibold text-soft">Technologies & tools</p>
+          <Stack items={stack} />
+        </>
+      )}
+      <ul className={`${stack.length ? "mt-5" : ""} space-y-3 text-[0.95rem] text-soft`}>
+        {job.items.map((item) => (
+          <li key={item.text} className="relative pl-4">
+            <span aria-hidden className="absolute top-[0.7em] left-0 size-1 rounded-full bg-faint" />
+            {item.title && <strong className="text-ink">{item.title}. </strong>}
+            <Rich text={item.text} />
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
-function ProjectCard({ project, big }: { project: Project; big: boolean }) {
+function ProjectCard({ project, visual }: { project: Project; visual: React.ReactNode }) {
   return (
     <SpotlightCard className="h-full">
-      <article className="flex h-full flex-col p-7 sm:p-8">
-        <h3
-          className={`font-semibold tracking-tight ${big ? "text-3xl" : "text-2xl"}`}
-        >
-          {project.name}
-        </h3>
-        <p className="mt-3 text-lg leading-snug">{project.summary}</p>
-        <ul className="mt-5 space-y-3 text-soft">
-          {project.points.map((point) => (
-            <li key={point}>
-              <Marked text={point} />
-            </li>
-          ))}
-        </ul>
-        <Chips items={project.stack} />
-        <ul className="mt-auto flex flex-wrap gap-x-6 gap-y-3 pt-7">
-          {project.links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="group/link inline-flex items-center gap-1.5 font-semibold text-accent"
-              >
-                {link.label}
-                <ArrowUpRightIcon
-                  size={16}
-                  weight="bold"
-                  aria-hidden
-                  className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
-                />
-              </a>
-              {link.note && (
-                <span className="block text-sm text-soft">{link.note}</span>
-              )}
-            </li>
-          ))}
-        </ul>
+      <article className="flex h-full flex-col">
+        <div className="border-b border-rule">{visual}</div>
+        <div className="flex flex-1 flex-col p-5">
+          <h3 className="text-lg font-bold">{project.name}</h3>
+          <p className="mt-1.5 text-[0.95rem] leading-snug text-soft">{project.summary}</p>
+          <ul className="mt-4 space-y-2 text-sm text-soft">
+            {project.points.map((point) => (
+              <li key={point} className="relative pl-4">
+                <span aria-hidden className="absolute top-[0.65em] left-0 size-1 rounded-full bg-faint" />
+                <Rich text={point} />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-xs font-semibold tracking-wide text-faint">STACK</p>
+          <Stack items={project.stack} />
+          <ul className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5">
+            {project.links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="group/link inline-flex items-center gap-1 text-sm font-semibold text-ink"
+                >
+                  {link.label}
+                  <ArrowUpRightIcon
+                    size={14}
+                    weight="bold"
+                    aria-hidden
+                    className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                  />
+                </a>
+                {link.note && <span className="block text-xs text-faint">{link.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
       </article>
     </SpotlightCard>
   );
 }
 
-/** The one marquee on the page: a sample of skills sliding past. */
-function SkillsMarquee({ skills }: { skills: string[] }) {
-  const row = (copy: boolean) => (
-    <ul
-      aria-hidden={copy || undefined}
-      className="flex shrink-0 items-center gap-3 pr-3"
-    >
-      {skills.map((s) => (
-        <li
-          key={s}
-          className="rounded-full border border-rule bg-raised px-4 py-2 font-mono text-sm whitespace-nowrap text-soft"
-        >
-          {s}
-        </li>
-      ))}
-    </ul>
-  );
-  return (
-    <div
-      aria-hidden
-      className="marquee relative overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]"
-    >
-      <div className="marquee-track flex w-max">
-        {row(false)}
-        {row(true)}
-      </div>
-    </div>
-  );
-}
-
 export default function Home() {
-  const sample = site.skills.flatMap((g) => g.skills.slice(0, 5));
+  const monogram = (company: string) =>
+    company
+      .split(" ")
+      .map((w) => w[0])
+      .join("")
+      .slice(0, 2);
+  const visuals = [
+    <div key="g" className="p-4">
+      <GuardrailDemo {...site.example} />
+    </div>,
+    <div key="t" className="h-full min-h-56">
+      <GptVisual />
+    </div>,
+  ];
+
   return (
     <MotionRoot>
+      <ShaderBackground />
       <a
         href="#experience"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-20 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-24 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
       >
         Skip to content
       </a>
-      <Nav initials={site.initials} resume={site.resume} />
+      <Nav name={site.name} resume={site.resume} />
 
-      <main className="space-y-28 sm:space-y-36">
-        <Hero />
+      <div id="top" className="mx-auto max-w-6xl px-5 pt-32 pb-16 sm:px-6 lg:pt-40">
+        <div className="flex flex-col gap-14 lg:flex-row lg:gap-12">
+          <aside className="w-full lg:w-72 lg:shrink-0">
+            <div className="lg:sticky lg:top-32">
+              <Sidebar />
+            </div>
+          </aside>
 
-        <Highlights items={site.highlights} />
+          <main className="min-w-0 flex-1 space-y-16">
+            <Highlights items={site.highlights} />
 
-        <section
-          id="experience"
-          aria-labelledby="experience-title"
-          className={wrap}
-        >
-          <Reveal>
-            <h2 id="experience-title" className={heading}>
-              Experience
-            </h2>
-          </Reveal>
-          <TimelineLine>
-            <ol className="mt-12">
-              {site.jobs.map((job) => (
-                <JobEntry key={job.company} job={job} />
-              ))}
-            </ol>
-          </TimelineLine>
-        </section>
-
-        <section id="projects" aria-labelledby="projects-title" className={wrap}>
-          <Reveal>
-            <h2 id="projects-title" className={heading}>
-              Projects
-            </h2>
-          </Reveal>
-          <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            {site.projects.map((project, i) => (
-              <Reveal key={project.name} delay={i * 0.1} className="h-full">
-                <ProjectCard project={project} big={i === 0} />
+            <section id="experience" aria-labelledby="experience-title">
+              <h2 id="experience-title" className={sectionTitle}>
+                Experience
+              </h2>
+              <Reveal className={`${card} mt-5 divide-y divide-rule px-5 py-5`}>
+                {site.jobs.map((job, i) => (
+                  <ExpandCard
+                    key={job.company}
+                    monogram={monogram(job.company)}
+                    company={job.company}
+                    role={job.role}
+                    dates={job.dates}
+                    place={job.place}
+                    open={i === 0}
+                  >
+                    <JobBody job={job} />
+                  </ExpandCard>
+                ))}
               </Reveal>
-            ))}
-          </div>
-        </section>
+            </section>
 
-        <section id="skills" aria-labelledby="skills-title">
-          <div className={wrap}>
-            <Reveal>
-              <h2 id="skills-title" className={heading}>
+            <section id="projects" aria-labelledby="projects-title">
+              <h2 id="projects-title" className={sectionTitle}>
+                Projects
+              </h2>
+              <div className="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+                {site.projects.map((project, i) => (
+                  <Reveal key={project.name} delay={i * 0.08} className="h-full">
+                    <ProjectCard project={project} visual={visuals[i]} />
+                  </Reveal>
+                ))}
+              </div>
+            </section>
+
+            <section id="skills" aria-labelledby="skills-title">
+              <h2 id="skills-title" className={sectionTitle}>
                 Skills
               </h2>
-            </Reveal>
-          </div>
-          <div className="mt-10">
-            <SkillsMarquee skills={sample} />
-          </div>
-          <dl className={`${wrap} mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2`}>
-            {site.skills.map((group, i) => (
-              <Reveal key={group.name} delay={(i % 2) * 0.08}>
-                <dt className="font-semibold">{group.name}</dt>
-                <dd>
-                  <Chips items={group.skills} label={group.name} />
-                </dd>
-              </Reveal>
-            ))}
-          </dl>
-        </section>
+              <dl className={`${card} mt-5 divide-y divide-rule`}>
+                {site.skills.map((group) => (
+                  <Reveal key={group.name} className="grid gap-3 p-5 md:grid-cols-[11rem_minmax(0,1fr)]">
+                    <dt className="text-sm font-semibold text-soft">{group.name}</dt>
+                    <dd className="flex flex-wrap gap-1.5">
+                      {group.skills.map((s) => (
+                        <Tech key={s} name={s} size="xs" />
+                      ))}
+                    </dd>
+                  </Reveal>
+                ))}
+              </dl>
+            </section>
 
-        <section
-          id="education"
-          aria-labelledby="education-title"
-          className={wrap}
-        >
-          <Reveal>
-            <h2 id="education-title" className={heading}>
-              Education
-            </h2>
-          </Reveal>
-          <ol className="mt-10 grid gap-10 md:grid-cols-2">
-            {site.education.map((item, i) => (
-              <Reveal
-                as="li"
-                key={item.degree}
-                delay={i * 0.08}
-                className="border-t border-rule pt-6"
-              >
-                <p className="font-mono text-sm text-soft">{item.dates}</p>
-                <h3 className="mt-2 text-xl leading-snug font-semibold">
-                  {item.degree}
-                </h3>
-                <p className="mt-1">{item.school}</p>
-                {item.detail && (
-                  <p className="mt-2 max-w-[60ch] text-soft">{item.detail}</p>
-                )}
-              </Reveal>
-            ))}
-          </ol>
-        </section>
-      </main>
+            <section id="education" aria-labelledby="education-title">
+              <h2 id="education-title" className={sectionTitle}>
+                Education
+              </h2>
+              <ol className="mt-5 grid gap-3 md:grid-cols-2">
+                {site.education.map((item, i) => (
+                  <Reveal as="li" key={item.degree} delay={i * 0.06} className={`${card} p-5`}>
+                    <p className="text-xs text-faint">{item.dates}</p>
+                    <h3 className="mt-1.5 font-bold leading-snug">{item.degree}</h3>
+                    <p className="mt-1 text-sm text-soft">{item.school}</p>
+                    {item.detail && <p className="mt-2 text-sm text-soft">{item.detail}</p>}
+                  </Reveal>
+                ))}
+              </ol>
+            </section>
 
-      <footer
-        id="contact"
-        className="relative isolate mt-28 overflow-hidden border-t border-rule sm:mt-36"
-      >
-        <div
-          aria-hidden
-          className="absolute inset-x-0 -bottom-40 -z-10 mx-auto h-80 max-w-3xl rounded-full bg-[radial-gradient(ellipse,rgb(var(--glow)/0.22),transparent_70%)] blur-2xl"
-        />
-        <div className={`${wrap} py-20 sm:py-28`}>
-          <Reveal>
-            <h2 className="text-5xl font-semibold tracking-tighter sm:text-7xl">
-              {site.contact.heading}
-            </h2>
-            <p className="mt-4 max-w-[40ch] text-lg text-soft">
-              {site.contact.text}
-            </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <Magnetic
-              href={`mailto:${site.email}`}
-              className="mt-10 inline-flex max-w-full items-center gap-3 rounded-2xl border border-rule bg-raised px-6 py-4 text-[clamp(1rem,3.6vw,1.75rem)] font-semibold break-all transition-colors hover:border-accent hover:text-accent"
-            >
-              <EnvelopeSimpleIcon size={28} aria-hidden className="shrink-0" />
-              {site.email}
-            </Magnetic>
-          </Reveal>
-          <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-soft">
-            {[
-              ["LinkedIn", site.linkedin],
-              ["GitHub", site.github],
-              ["Resume (PDF)", site.resume],
-            ].map(([label, href]) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  className="inline-flex items-center gap-1 py-1 transition-colors hover:text-accent"
+            <section id="contact" aria-labelledby="contact-title">
+              <Reveal className={`${card} relative overflow-hidden p-7 sm:p-9`}>
+                <div
+                  aria-hidden
+                  className="absolute -right-24 -bottom-32 size-80 rounded-full bg-[radial-gradient(circle,rgb(var(--glow)/0.18),transparent_70%)]"
+                />
+                <h2 id="contact-title" className="font-display text-4xl font-semibold tracking-tight">
+                  {site.contact.heading}
+                </h2>
+                <p className="mt-2 max-w-[44ch] text-soft">{site.contact.text}</p>
+                <Magnetic
+                  href={`mailto:${site.email}`}
+                  className="mt-6 inline-flex max-w-full items-center gap-2.5 rounded-lg bg-ink px-5 py-3 font-semibold break-all text-paper"
                 >
-                  {label}
-                  <ArrowUpRightIcon size={14} aria-hidden />
-                </a>
-              </li>
-            ))}
-          </ul>
+                  <EnvelopeSimpleIcon size={20} weight="bold" aria-hidden className="shrink-0" />
+                  {site.email}
+                </Magnetic>
+              </Reveal>
+            </section>
+          </main>
         </div>
-      </footer>
+      </div>
     </MotionRoot>
   );
 }
