@@ -45,6 +45,15 @@ export type School = {
 
 export type SkillGroup = { name: string; skills: string[] };
 
+/** A headline result. `value` is animated from 0: prefix + number + suffix. */
+export type Highlight = {
+  prefix?: string;
+  value: number;
+  suffix?: string;
+  label: string;
+  where: string;
+};
+
 export type Site = {
   /** Custom domain, e.g. "https://example.com". Empty means the Vercel URL. */
   url: string;
@@ -54,6 +63,8 @@ export type Site = {
   initials: string;
   intro: string;
   now: string;
+  /** Shown above the email address at the bottom of the page. */
+  contact: { heading: string; text: string };
   email: string;
   linkedin: string;
   github: string;
@@ -63,6 +74,7 @@ export type Site = {
     prompts: PromptExample[];
     caption: string;
   };
+  highlights: Highlight[];
   jobs: Job[];
   projects: Project[];
   skills: SkillGroup[];
@@ -80,6 +92,11 @@ export const site: Site = {
   intro:
     "I’m an AI engineer. I build RAG apps, agents that query databases, and guardrails for LLMs.",
   now: "AI & Applications Engineer at Publix Super Markets in Lakeland, Florida, since January 2024.",
+
+  contact: {
+    heading: "Let’s talk.",
+    text: "I’m open to AI engineering roles. Email is the fastest way to reach me.",
+  },
 
   email: "kumar.nitish.connect@gmail.com",
   linkedin: "https://www.linkedin.com/in/kumar908nitish",
@@ -115,6 +132,36 @@ export const site: Site = {
     ],
     caption: "Examples from the LLM Guardrails project.",
   },
+
+  // Each number is from the resume.
+  highlights: [
+    {
+      prefix: "~$",
+      value: 54,
+      suffix: "K",
+      label: "a year saved in legal hours by a cited-answer RAG app",
+      where: "Publix",
+    },
+    {
+      value: 94,
+      suffix: "%",
+      label: "query accuracy for a text-to-query agent used by HR leaders",
+      where: "Publix",
+    },
+    {
+      prefix: "~",
+      value: 75,
+      suffix: "%",
+      label: "less case intake time with LLM extraction and human review",
+      where: "Publix",
+    },
+    {
+      value: 8,
+      suffix: "%",
+      label: "false positives, down from 24%, at 98% recall on 86 red-team prompts",
+      where: "LLM Guardrails",
+    },
+  ],
 
   jobs: [
     {

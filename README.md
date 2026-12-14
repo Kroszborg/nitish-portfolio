@@ -1,6 +1,6 @@
 # Nitish Kumar's portfolio
 
-A one-page site built with Next.js and Tailwind CSS. It needs no backend and no environment variables.
+A one-page site built with Next.js, Tailwind CSS and Motion. It needs no backend and no environment variables. Animations switch off for visitors who ask their device for reduced motion.
 
 ## Run it
 
