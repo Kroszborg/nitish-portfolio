@@ -16,7 +16,6 @@ import { Scramble } from "./_components/scramble";
 import { ShaderBackground } from "./_components/shader-bg";
 import { Tech } from "./_components/tech";
 
-const card = "rounded-xl border border-rule bg-card backdrop-blur-sm";
 const sectionTitle = "font-display text-2xl font-semibold tracking-tight";
 
 /** Turns **text** into bold and [Name] into a tech chip. */
@@ -57,15 +56,6 @@ function Sidebar() {
   ];
   return (
     <div className="flex flex-col gap-6">
-      <Reveal>
-        <span
-          aria-hidden
-          className="grid size-20 place-items-center rounded-full bg-[radial-gradient(circle_at_30%_25%,rgb(var(--glow)/0.55),rgb(var(--glow)/0.08)_60%,transparent_75%)] ring-2 ring-rule-strong"
-        >
-          <span className="font-display text-2xl font-semibold">{site.initials}</span>
-        </span>
-      </Reveal>
-
       <div>
         <h1 id="name" className="font-display text-[2.8rem] leading-[1.02] font-semibold tracking-[-0.03em]">
           <Scramble text={site.name} delay={150} />
@@ -125,25 +115,14 @@ function Highlights({ items }: { items: Highlight[] }) {
       <h2 id="results-title" className={sectionTitle}>
         Results
       </h2>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+      <ul className="mt-6 grid gap-x-8 gap-y-7 sm:grid-cols-2">
         {items.map((item, i) => (
-          <Reveal
-            as="li"
-            key={item.label}
-            delay={i * 0.06}
-            className={`${card} relative overflow-hidden p-5`}
-          >
-            {i === 0 && (
-              <div
-                aria-hidden
-                className="absolute -top-16 -right-16 size-48 rounded-full bg-[radial-gradient(circle,rgb(var(--glow)/0.22),transparent_70%)]"
-              />
-            )}
-            <p className="font-display text-4xl font-semibold tracking-tight text-accent">
+          <Reveal as="li" key={item.label} delay={i * 0.06} className="border-l border-rule-strong pl-4">
+            <p className="font-display text-4xl font-semibold tracking-tight">
               <CountUp value={item.value} prefix={item.prefix} suffix={item.suffix} />
             </p>
-            <p className="mt-2 text-[0.95rem] leading-snug">{item.label}</p>
-            <p className="mt-2 text-xs text-faint">{item.where}</p>
+            <p className="mt-1.5 text-[0.95rem] leading-snug text-soft">{item.label}</p>
+            <p className="mt-1.5 text-xs text-faint">{item.where}</p>
           </Reveal>
         ))}
       </ul>
@@ -225,7 +204,7 @@ export default function Home() {
       .join("")
       .slice(0, 2);
   const visuals = [
-    <div key="g" className="p-4">
+    <div key="g">
       <GuardrailDemo {...site.example} />
     </div>,
     <div key="t" className="h-full min-h-56">
@@ -259,7 +238,7 @@ export default function Home() {
               <h2 id="experience-title" className={sectionTitle}>
                 Experience
               </h2>
-              <Reveal className={`${card} mt-5 divide-y divide-rule px-5 py-5`}>
+              <Reveal className="mt-6 space-y-3">
                 {site.jobs.map((job, i) => (
                   <ExpandCard
                     key={job.company}
@@ -293,9 +272,9 @@ export default function Home() {
               <h2 id="skills-title" className={sectionTitle}>
                 Skills
               </h2>
-              <dl className={`${card} mt-5 divide-y divide-rule`}>
+              <dl className="mt-6 space-y-5">
                 {site.skills.map((group) => (
-                  <Reveal key={group.name} className="grid gap-3 p-5 md:grid-cols-[11rem_minmax(0,1fr)]">
+                  <Reveal key={group.name} className="grid gap-2.5 md:grid-cols-[11rem_minmax(0,1fr)]">
                     <dt className="text-sm font-semibold text-soft">{group.name}</dt>
                     <dd className="flex flex-wrap gap-1.5">
                       {group.skills.map((s) => (
@@ -311,9 +290,9 @@ export default function Home() {
               <h2 id="education-title" className={sectionTitle}>
                 Education
               </h2>
-              <ol className="mt-5 grid gap-3 md:grid-cols-2">
+              <ol className="mt-6 grid gap-x-8 gap-y-6 md:grid-cols-2">
                 {site.education.map((item, i) => (
-                  <Reveal as="li" key={item.degree} delay={i * 0.06} className={`${card} p-5`}>
+                  <Reveal as="li" key={item.degree} delay={i * 0.06} >
                     <p className="text-xs text-faint">{item.dates}</p>
                     <h3 className="mt-1.5 font-bold leading-snug">{item.degree}</h3>
                     <p className="mt-1 text-sm text-soft">{item.school}</p>
@@ -324,12 +303,8 @@ export default function Home() {
             </section>
 
             <section id="contact" aria-labelledby="contact-title">
-              <Reveal className={`${card} relative overflow-hidden p-7 sm:p-9`}>
-                <div
-                  aria-hidden
-                  className="absolute -right-24 -bottom-32 size-80 rounded-full bg-[radial-gradient(circle,rgb(var(--glow)/0.18),transparent_70%)]"
-                />
-                <h2 id="contact-title" className="font-display text-4xl font-semibold tracking-tight">
+              <Reveal className="border-t border-rule pt-10">
+                <h2 id="contact-title" className="font-display text-3xl font-semibold tracking-tight">
                   {site.contact.heading}
                 </h2>
                 <p className="mt-2 max-w-[44ch] text-soft">{site.contact.text}</p>

@@ -102,10 +102,8 @@ export function CountUp({
   }, [inView, reduce, value, count]);
 
   return (
-    <span ref={ref}>
-      <span className="sr-only">{`${prefix}${value}${suffix}`}</span>
-      <motion.span aria-hidden>{text}</motion.span>
-    </span>
+    // One text node, so copying the page gives "94%" and not "94%94%".
+    <motion.span ref={ref}>{text}</motion.span>
   );
 }
 

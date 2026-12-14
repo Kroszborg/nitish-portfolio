@@ -99,13 +99,13 @@ export function GuardrailDemo({
       aria-labelledby="demo-title"
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
-      className="relative rounded-2xl border border-rule bg-raised/80 p-5 shadow-[0_24px_80px_-32px_rgb(var(--glow)/0.35)] backdrop-blur sm:p-6"
+      className="relative p-5 sm:p-6"
     >
       <h2 id="demo-title" className="text-sm font-semibold">
         {heading}
       </h2>
 
-      <div className="mt-5 rounded-xl border border-rule bg-paper p-4 font-mono text-[0.95rem] leading-relaxed">
+      <div className="mt-5 rounded-lg border border-rule bg-white/[0.03] p-4 font-mono text-[0.95rem] leading-relaxed">
         <p className="text-xs text-soft">prompt</p>
         <p className="mt-1 min-h-[3.4em]" aria-live="off">
           {reduce ? <Typed parts={item.prompt} shown={total} /> : <Typed parts={item.prompt} shown={shown} />}

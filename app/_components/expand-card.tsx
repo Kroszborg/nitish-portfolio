@@ -29,7 +29,7 @@ export function ExpandCard({
   const id = useId();
 
   return (
-    <div className="py-5 first:pt-0">
+    <div className="py-3">
       <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
         <div className="flex items-center gap-4">
           <span
